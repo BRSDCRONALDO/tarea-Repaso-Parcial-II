@@ -1,0 +1,20 @@
+
+
+<form action="/productos/<%= producto.id %>?_method=PUT" method="POST">
+  <label>Nombre</label>
+  <input name="nombre" value="<%= producto.nombre %>" required />
+  <label>Descripción</label>
+  <textarea name="descripcion"><%= producto.descripcion %></textarea>
+  <label>Precio</label>
+  <input name="precio" type="number" step="0.01" value="<%= producto.precio %>" />
+  <label>Stock</label>
+  <input name="stock" type="number" value="<%= producto.stock %>" />
+  <label>Categoría</label>
+  <select name="categoria_id">
+    <option value="">-- Sin categoría --</option>
+    <% categorias.forEach(c => { %>
+      <option value="<%= c.id %>" <%= producto.categoria_id === c.id ? 'selected' : '' %>><%= c.nombre %></option>
+    <% }) %>
+  </select>
+  <button type="submit">Actualizar</button>
+</form>
